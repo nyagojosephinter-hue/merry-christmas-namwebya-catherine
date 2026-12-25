@@ -3,865 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#02091e">
-  <meta name="description" content="Nyago Donjoze wishes u a fuckin' merry Chritmass. — an animated winter-night Christmas greeting with heavy snowfall, colour-changing lights, and Jingle Bells violin instrumental.">
-  <meta property="og:title" content="Nyago Donjoze wishes u a fuckin' merry Chritmass.">
-  <meta property="og:description" content="A cinematic, glowing Christmas greeting with constant snowfall and violin Jingle Bells.">
-  <title>Nyago Donjoze wishes u a fuckin' merry Chritmass.</title>
+  <meta name="theme-color" content="#071226">
+  <meta name="description" content="A special Merry Christmas greeting card for Namwebya Catherine, featuring a realistic Santa on a sleigh, falling snow, and Jingle Bells violin music.">
+  <meta property="og:title" content="Merry Christmas, Namwebya Catherine">
+  <meta property="og:description" content="Warm Christmas wishes, blessings, and festive cheer for Namwebya Catherine.">
+  <title>Merry Christmas, Namwebya Catherine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lobster+Two:ital,wght@0,700;1,700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Layer 0: Starry winter-night sky, nebula & aurora (color-cycles every 1s) -->
-  <div class="layer-sky" aria-hidden="true">
-    <div class="aurora"></div>
+  <!-- Background midnight sky & twinkling stars -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-aurora"></div>
     <div class="starfield" id="starfield"></div>
   </div>
 
-  <!-- Layer 1: Background scenery — pine forest, left wooden cabin & distant cottage -->
-  <div class="layer-scenery-bg" aria-hidden="true">
-    <svg class="scenery-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bgMist" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1a2c6b" stop-opacity="0"/>
-          <stop offset="65%" stop-color="#283d78" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#6b83c7" stop-opacity="0.55"/>
-        </linearGradient>
-        <linearGradient id="pineFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a4173"/>
-          <stop offset="100%" stop-color="#0b1530"/>
-        </linearGradient>
-        <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1a3454"/>
-          <stop offset="100%" stop-color="#081326"/>
-        </linearGradient>
-        <linearGradient id="cabinWood" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#5e3720"/>
-          <stop offset="55%" stop-color="#3c2113"/>
-          <stop offset="100%" stop-color="#21110a"/>
-        </linearGradient>
-        <linearGradient id="cabinRoofSnow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#eef3ff"/>
-          <stop offset="55%" stop-color="#b4c4e8"/>
-          <stop offset="100%" stop-color="#6f80ad"/>
-        </linearGradient>
-        <radialGradient id="winLight" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stop-color="#fff9c4"/>
-          <stop offset="42%" stop-color="#ffbe47"/>
-          <stop offset="100%" stop-color="#ff7a18" stop-opacity="0.9"/>
-        </radialGradient>
-        <radialGradient id="winHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffca58" stop-opacity="0.58"/>
-          <stop offset="55%" stop-color="#ff9424" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#ff8014" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="cabinSnowSpill" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffbf4d" stop-opacity="0.48"/>
-          <stop offset="100%" stop-color="#ff9224" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c4d3f5"/>
-          <stop offset="45%" stop-color="#6d82b8"/>
-          <stop offset="100%" stop-color="#25335e"/>
-        </linearGradient>
-        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="8"/>
-        </filter>
-        <filter id="smokeBlur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="10"/>
-        </filter>
-      </defs>
-
-      <!-- Distant soft winter horizon mist -->
-      <rect x="0" y="340" width="1600" height="560" fill="url(#bgMist)"/>
-
-      <!-- Far mountain & distant tree ridge -->
-      <path d="M0 640 L120 555 L260 615 L440 520 L610 610 L820 545 L990 618 L1190 545 L1400 605 L1600 540 L1600 900 L0 900 Z" fill="#111d42" opacity="0.72"/>
-
-      <!-- Distant snow-covered pine forest (left to center) -->
-      <g fill="url(#pineFar)" opacity="0.88">
-        <!-- Left pines behind cabin -->
-        <path d="M40 610 L78 440 L116 610 Z"/><path d="M52 530 L78 410 L104 530 Z"/>
-        <path d="M125 620 L175 435 L225 620 Z"/><path d="M142 540 L175 405 L208 540 Z"/>
-        <path d="M210 635 L258 470 L306 635 Z"/>
-        <!-- Mid-left misty pines -->
-        <path d="M295 660 L338 505 L380 660 Z"/><path d="M350 675 L398 525 L446 675 Z"/>
-        <path d="M425 685 L465 550 L505 685 Z"/><path d="M495 695 L535 568 L575 695 Z"/>
-        <path d="M565 700 L608 545 L650 700 Z"/>
-        <!-- Center pines framing snowman & tree -->
-        <path d="M645 720 L692 530 L740 720 Z"/><path d="M662 620 L692 490 L722 620 Z"/>
-        <path d="M745 725 L790 565 L835 725 Z"/><path d="M815 735 L862 540 L908 735 Z"/>
-        <path d="M888 730 L938 558 L988 730 Z"/><path d="M960 720 L1018 520 L1076 720 Z"/>
-        <path d="M1040 725 L1090 560 L1140 725 Z"/>
-      </g>
-
-      <!-- Snow caps on mid-ground pines -->
-      <g fill="#cedbfa" opacity="0.52">
-        <path d="M78 410 L58 468 L78 456 L98 468 Z"/>
-        <path d="M175 405 L150 472 L175 458 L200 472 Z"/>
-        <path d="M258 470 L236 528 L258 515 L280 528 Z"/>
-        <path d="M692 490 L668 552 L692 538 L716 552 Z"/>
-        <path d="M862 540 L838 602 L862 588 L886 602 Z"/>
-        <path d="M1018 520 L990 590 L1018 574 L1046 590 Z"/>
-      </g>
-
-      <!-- Midground tall detailed spruce silhouettes (far left framing cabin) -->
-      <g fill="url(#pineMid)">
-        <path d="M-25 650 L18 460 L60 650 Z"/>
-        <path d="M-10 560 L18 410 L46 560 Z"/>
-        <path d="M2 490 L18 360 L34 490 Z"/>
-        <path d="M225 690 L268 545 L312 690 Z"/>
-        <path d="M240 620 L268 510 L296 620 Z"/>
-      </g>
-
-      <!-- Distant snowy hill contour behind foreground -->
-      <path d="M0 735 Q180 682 370 726 T760 722 T1160 704 T1600 735 L1600 900 L0 900 Z" fill="url(#snowRidge)" opacity="0.88"/>
-
-      <!-- ========== Warm Illuminated Wooden Christmas Cabin (Left) ========== -->
-      <g class="cabin" transform="translate(-14, 342)">
-        <!-- Rising animated chimney smoke -->
-        <g class="chimney-smoke" filter="url(#smokeBlur)" fill="#dce8ff">
-          <ellipse cx="96" cy="22" rx="18" ry="12" opacity="0.3"/>
-          <ellipse cx="106" cy="8" rx="22" ry="14" opacity="0.25"/>
-          <ellipse cx="122" cy="-8" rx="26" ry="15" opacity="0.2"/>
-          <ellipse cx="138" cy="-22" rx="30" ry="17" opacity="0.16"/>
-        </g>
-
-        <!-- Stone / brick chimney with snow cap -->
-        <rect x="68" y="28" width="44" height="92" rx="3" fill="#41323b" stroke="#241a21" stroke-width="2"/>
-        <path d="M68 48 h44 M68 68 h44 M68 88 h44 M90 28 v20 M79 48 v20 M101 48 v20 M90 68 v20" stroke="#241920" stroke-width="1.6" opacity="0.65"/>
-        <path d="M62 28 Q90 14 118 28 Q116 40 90 36 Q66 40 62 28 Z" fill="#eef4ff"/>
-
-        <!-- Cabin ambient glow onto surrounding snow -->
-        <ellipse cx="145" cy="316" rx="165" ry="42" fill="url(#cabinSnowSpill)"/>
-
-        <!-- Main log wall structure (angled perspective) -->
-        <polygon points="10,165 130,82 272,175 272,332 10,332" fill="url(#cabinWood)" stroke="#1b0e08" stroke-width="2.5"/>
-        <!-- Side wall shadow -->
-        <polygon points="196,178 272,175 272,332 196,332" fill="#21120a" opacity="0.58"/>
-        <!-- Horizontal log lines -->
-        <g stroke="#241209" stroke-width="2.4" opacity="0.72">
-          <line x1="10" y1="196" x2="272" y2="196"/>
-          <line x1="10" y1="216" x2="272" y2="216"/>
-          <line x1="10" y1="236" x2="272" y2="236"/>
-          <line x1="10" y1="256" x2="272" y2="256"/>
-          <line x1="10" y1="276" x2="272" y2="276"/>
-          <line x1="10" y1="296" x2="272" y2="296"/>
-          <line x1="10" y1="316" x2="272" y2="316"/>
-        </g>
-
-        <!-- Glowing upper attic window -->
-        <circle cx="130" cy="162" r="46" fill="url(#winHalo)" class="window-glow"/>
-        <rect x="108" y="138" width="44" height="44" rx="3" fill="#2b170d" stroke="#5e3a20" stroke-width="3"/>
-        <rect x="113" y="143" width="34" height="34" fill="url(#winLight)" class="window-glow"/>
-        <path d="M130 143 v34 M113 160 h34" stroke="#3a1f10" stroke-width="3"/>
-        <path d="M104 182 Q130 176 156 184 Q130 190 104 182 Z" fill="#eaf2ff"/>
-
-        <!-- Glowing large lower left window -->
-        <circle cx="96" cy="252" r="78" fill="url(#winHalo)" class="window-glow alt"/>
-        <rect x="64" y="218" width="64" height="62" rx="3" fill="#2b170d" stroke="#613b20" stroke-width="3.5"/>
-        <rect x="70" y="224" width="52" height="50" fill="url(#winLight)" class="window-glow alt"/>
-        <path d="M96 224 v50 M70 249 h52" stroke="#3a1f10" stroke-width="3.5"/>
-        <!-- Shutters -->
-        <rect x="52" y="218" width="11" height="62" rx="2" fill="#4f1c18" stroke="#260c0a" stroke-width="1.5"/>
-        <rect x="129" y="218" width="11" height="62" rx="2" fill="#4f1c18" stroke="#260c0a" stroke-width="1.5"/>
-        <path d="M56 280 Q96 272 138 282 Q96 290 56 280 Z" fill="#eef4ff"/>
-
-        <!-- Right side glowing small window -->
-        <circle cx="228" cy="248" r="52" fill="url(#winHalo)" class="window-glow"/>
-        <rect x="206" y="226" width="42" height="44" rx="2" fill="#25130a" stroke="#53311b" stroke-width="2.5"/>
-        <rect x="210" y="230" width="34" height="36" fill="url(#winLight)" class="window-glow"/>
-        <path d="M227 230 v36 M210 248 h34" stroke="#3a1f10" stroke-width="2.8"/>
-
-        <!-- Thick snow-covered gabled roof -->
-        <path d="M-22 178 L130 62 L292 174 L276 190 L130 88 L-6 194 Z" fill="#2b170e"/>
-        <path d="M-26 174 Q48 112 130 56 Q216 112 296 170 Q282 185 266 176 Q212 126 130 78 Q48 130 -10 184 Q-20 186 -26 174 Z" fill="url(#cabinRoofSnow)"/>
-        <path d="M-16 178 Q55 118 130 64 Q212 118 286 172" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
-
-        <!-- Warm twinkling roof-eave string lights -->
-        <g>
-          <path d="M4 188 Q68 138 130 92 Q196 136 268 184" fill="none" stroke="#180e0a" stroke-width="2"/>
-          <circle cx="22" cy="176" r="4" fill="#ffd966" class="tree-light"/>
-          <circle cx="48" cy="156" r="4" fill="#ff7357" class="tree-light"/>
-          <circle cx="76" cy="134" r="4" fill="#ffe885" class="tree-light"/>
-          <circle cx="104" cy="112" r="4" fill="#6bf5b0" class="tree-light"/>
-          <circle cx="130" cy="94" r="4.5" fill="#fff099" class="tree-light"/>
-          <circle cx="158" cy="112" r="4" fill="#ff8f52" class="tree-light"/>
-          <circle cx="186" cy="132" r="4" fill="#ffd966" class="tree-light"/>
-          <circle cx="216" cy="152" r="4" fill="#70d8ff" class="tree-light"/>
-          <circle cx="244" cy="170" r="4" fill="#ffe885" class="tree-light"/>
-        </g>
-
-        <!-- Small roof icicles -->
-        <g fill="#dff0ff" opacity="0.72">
-          <path d="M18 186 L21 200 L24 184 Z"/>
-          <path d="M62 152 L65 164 L68 150 Z"/>
-          <path d="M174 128 L176 142 L179 128 Z"/>
-          <path d="M236 172 L239 186 L242 170 Z"/>
-        </g>
-      </g>
-
-      <!-- Distant cottage moved to fg layer behind tree for clean layering -->
-    </svg>
-    <div class="scenery-bg-tint"></div>
-  </div>
-
-  <!-- Layer 2: Existing Santa SVG layer (VERBATIM, UNTOUCHED, NO FILTERS) -->
-  <div class="wallpaper" aria-hidden="true">
-    <svg class="scene-svg wallpaper-art" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1">
-              <stop offset="0" stop-color="#1c3932"/><stop offset=".48" stop-color="#102720"/><stop offset="1" stop-color="#07110f"/>
-            </linearGradient>
-            <radialGradient id="moonGlow"><stop stop-color="#f3e7c2" stop-opacity=".35"/><stop offset="1" stop-color="#f3e7c2" stop-opacity="0"/></radialGradient>
-            <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4e6d9"/><stop offset="1" stop-color="#879c91"/></linearGradient>
-            <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6c5942"/><stop offset=".45" stop-color="#392f25"/><stop offset="1" stop-color="#1d211b"/></linearGradient>
-            <linearGradient id="rope" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#715b3d"/><stop offset=".25" stop-color="#d7c092"/><stop offset=".52" stop-color="#f0dfb8"/><stop offset=".77" stop-color="#b29468"/><stop offset="1" stop-color="#655239"/></linearGradient>
-            <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c94c48"/><stop offset=".45" stop-color="#9f2631"/><stop offset="1" stop-color="#591923"/></linearGradient>
-            <linearGradient id="coatLight" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ef7160"/><stop offset="1" stop-color="#97242f"/></linearGradient>
-            <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf3"/><stop offset=".7" stop-color="#d8d6ca"/><stop offset="1" stop-color="#aaa99e"/></linearGradient>
-            <radialGradient id="skin" cx="35%" cy="26%"><stop stop-color="#f8d7b7"/><stop offset=".72" stop-color="#dba47e"/><stop offset="1" stop-color="#a96850"/></radialGradient>
-            <linearGradient id="boots" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#394138"/><stop offset="1" stop-color="#111914"/></linearGradient>
-            <filter id="softShadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
-            <filter id="objectShadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <pattern id="ropeFibres" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V8 M4 0V8" stroke="#5d4c35" stroke-opacity=".28" stroke-width="1"/><path d="M2 0V8" stroke="#fff0cf" stroke-opacity=".34" stroke-width="1"/></pattern>
-          </defs>
-
-          <rect width="600" height="720" fill="url(#sky)"/>
-          <circle cx="450" cy="168" r="175" fill="url(#moonGlow)"/>
-          <circle cx="454" cy="164" r="48" fill="#e8e3cb" opacity=".8"/>
-          <circle cx="438" cy="151" r="7" fill="#b7b7a5" opacity=".26"/><circle cx="474" cy="181" r="11" fill="#b7b7a5" opacity=".18"/>
-
-          <!-- Distant winter forest -->
-          <g opacity=".7" fill="#091a15">
-            <path d="M0 390 45 260 65 323 95 226 133 390Z"/><path d="M85 410 140 244 166 321 200 215 250 410Z"/>
-            <path d="M390 390 429 247 452 310 488 207 540 390Z"/><path d="M492 398 535 276 553 326 581 245 620 400Z"/>
-          </g>
-          <g opacity=".28" fill="#315044">
-            <path d="M12 414 46 318 67 366 91 291 127 414Z"/><path d="M443 408 478 297 497 354 525 270 566 408Z"/>
-          </g>
-
-          <!-- Ground haze and snow -->
-          <ellipse cx="300" cy="681" rx="255" ry="46" fill="#020806" opacity=".5" filter="url(#softShadow)"/>
-          <path d="M0 642 Q106 613 199 647 T394 641 T600 635 V720 H0Z" fill="url(#snow)" opacity=".91"/>
-          <path d="M0 667 Q120 646 221 671 T420 659 T600 666" fill="none" stroke="#f7f4e7" stroke-opacity=".55" stroke-width="3"/>
-
-          <!-- Tree trunk and heavy snow-covered branch -->
-          <path d="M-24 0 Q38 65 107 57 Q172 46 232 69 Q277 85 329 67 Q404 39 473 57 Q526 70 624 23" fill="none" stroke="#0a100c" stroke-width="51" stroke-linecap="round"/>
-          <path d="M-24 0 Q38 65 107 57 Q172 46 232 69 Q277 85 329 67 Q404 39 473 57 Q526 70 624 23" fill="none" stroke="url(#bark)" stroke-width="38" stroke-linecap="round"/>
-          <path d="M-16 -7 Q55 48 112 43 Q176 33 233 55 Q285 73 334 54 Q411 27 477 43 Q540 57 618 10" fill="none" stroke="#e1e4d7" stroke-width="12" stroke-linecap="round"/>
-          <path d="M22 30 Q80 79 135 70 M409 49 Q468 27 522 46" fill="none" stroke="#fffdf0" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
-          <path d="M52 56 70 95 M114 55 133 88 M467 44 485 80 M534 36 550 67" stroke="#e8e6d8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-
-          <!-- Rope, noose and Santa swing together from the branch -->
-          <g class="hanging-scene" filter="url(#objectShadow)">
-            <!-- Rope descending behind Santa -->
-            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="#120f0a" stroke-width="17" stroke-linecap="round" opacity=".65" transform="translate(3 5)"/>
-            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="url(#rope)" stroke-width="12" stroke-linecap="round"/>
-            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="url(#ropeFibres)" stroke-width="10" stroke-linecap="round"/>
-
-            <!-- Back half of the loop circles the neck; front half is drawn later over the throat -->
-            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="#17130c" stroke-width="17" opacity=".7" transform="translate(3 5)"/>
-            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="url(#rope)" stroke-width="12"/>
-            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="url(#ropeFibres)" stroke-width="10"/>
-
-            <!-- Santa's dangling body -->
-            <g>
-              <!-- Arms -->
-              <path d="M235 459 C211 474 196 510 188 550 L181 582" fill="none" stroke="#641b24" stroke-width="42" stroke-linecap="round"/>
-              <path d="M235 456 C211 474 200 512 191 548" fill="none" stroke="url(#coatLight)" stroke-width="33" stroke-linecap="round"/>
-              <path d="M365 459 C390 475 405 511 414 550 L421 581" fill="none" stroke="#641b24" stroke-width="42" stroke-linecap="round"/>
-              <path d="M365 456 C389 474 401 512 411 548" fill="none" stroke="url(#coatLight)" stroke-width="33" stroke-linecap="round"/>
-              <path d="M174 569 Q190 557 204 574 L202 599 Q187 610 171 596Z M398 574 Q414 557 430 570 L433 596 Q415 612 400 599Z" fill="url(#fur)" stroke="#9b9b8c" stroke-width="3"/>
-              <path d="M180 599 Q191 607 202 596 L202 626 Q192 642 178 625Z M402 596 Q414 607 429 597 L430 625 Q415 642 402 626Z" fill="url(#skin)"/>
-
-              <!-- Coat body -->
-              <path d="M235 443 Q300 423 365 443 L390 602 Q301 632 210 602Z" fill="url(#coat)" stroke="#4c1720" stroke-width="6"/>
-              <path d="M235 453 Q266 438 284 446 L273 602 L220 591Z" fill="#d5544e" opacity=".48"/>
-              <path d="M365 453 Q335 438 316 446 L328 603 L381 591Z" fill="#4d111c" opacity=".32"/>
-              <path d="M300 451 L300 604" stroke="#eee9db" stroke-width="15"/>
-              <path d="M300 451 L300 604" stroke="#bcb9ae" stroke-width="2" opacity=".65"/>
-              <path d="M218 584 Q301 607 384 584 L390 608 Q301 634 210 608Z" fill="url(#fur)" stroke="#aaa99b" stroke-width="3"/>
-
-              <!-- Belt and buckle -->
-              <path d="M218 530 Q301 547 382 530 L386 554 Q301 572 214 554Z" fill="#252a20" stroke="#11170f" stroke-width="4"/>
-              <rect x="282" y="531" width="38" height="34" rx="4" fill="#d6b66d" stroke="#755a31" stroke-width="4"/>
-              <rect x="291" y="539" width="20" height="18" rx="2" fill="#29362c"/>
-              <path d="M235 536 Q250 540 263 539 M338 539 364 535" stroke="#987b4e" stroke-width="3" opacity=".7"/>
-
-              <!-- Trousers and boots -->
-              <path d="M254 610 Q269 615 289 613 L282 671 L262 690 L238 682 L244 649Z" fill="#252c27" stroke="#101712" stroke-width="5"/>
-              <path d="M312 613 Q333 613 349 608 L360 648 L365 681 L340 690 L319 671Z" fill="#202922" stroke="#101712" stroke-width="5"/>
-              <path d="M239 675 Q259 665 283 679 L289 699 Q261 713 229 700Z M337 679 Q360 665 377 679 L386 700 Q356 714 331 700Z" fill="url(#boots)" stroke="#0a100d" stroke-width="5"/>
-              <path d="M238 684 Q261 691 284 684 M339 684 Q360 691 380 683" stroke="#d7b76c" stroke-width="5"/>
-            </g>
-
-            <!-- Head, face and hat -->
-            <g>
-              <path d="M232 286 Q221 231 270 207 Q320 187 361 228 Q381 250 369 293 L344 314 L244 310Z" fill="#8f202a" stroke="#521821" stroke-width="6"/>
-              <path d="M239 281 Q247 225 292 211 Q329 204 354 244 Q317 225 285 252 Q261 272 239 281Z" fill="#d74643" opacity=".8"/>
-              <path d="M226 283 Q298 263 373 285 L376 312 Q302 330 225 309Z" fill="url(#fur)" stroke="#99988d" stroke-width="4"/>
-              <path d="M230 287 Q299 271 369 290" fill="none" stroke="#fffdf4" stroke-width="6" opacity=".65"/>
-              <circle cx="360" cy="224" r="23" fill="url(#fur)" stroke="#a8a699" stroke-width="4"/>
-
-              <ellipse cx="300" cy="333" rx="75" ry="78" fill="url(#skin)" stroke="#98664f" stroke-width="4"/>
-              <path d="M270 385 Q300 402 330 385 L338 450 Q300 466 262 450Z" fill="url(#skin)" stroke="#98664f" stroke-width="2" opacity=".96"/>
-              <ellipse cx="225" cy="339" rx="12" ry="19" fill="#c98968" stroke="#98664f" stroke-width="3"/>
-              <ellipse cx="375" cy="339" rx="12" ry="19" fill="#c98968" stroke="#98664f" stroke-width="3"/>
-              <path d="M255 327 Q270 319 284 326 M316 326 Q331 319 346 327" fill="none" stroke="#7c5444" stroke-width="5" stroke-linecap="round"/>
-              <!-- Closed eyes: lifeless expression without injury detail -->
-              <path d="M258 344 Q272 352 285 343 M315 343 Q329 352 343 344" fill="none" stroke="#533c34" stroke-width="4" stroke-linecap="round"/>
-              <path d="M260 339 255 335 M281 339 286 335 M317 339 312 335 M339 339 344 335" stroke="#533c34" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="300" cy="365" rx="12" ry="9" fill="#b9785c"/>
-              <path d="M287 382 Q300 387 313 382" fill="none" stroke="#865244" stroke-width="3" stroke-linecap="round"/>
-
-              <!-- Beard and moustache -->
-              <path d="M235 351 Q218 371 231 390 Q238 410 273 413 Q300 423 327 413 Q364 410 371 390 Q382 373 365 351 Q349 380 326 382 Q300 395 276 382 Q251 380 235 351Z" fill="url(#fur)" stroke="#aaa99d" stroke-width="5"/>
-              <path d="M244 383 Q257 401 280 397 Q300 408 320 397 Q345 402 359 383" fill="none" stroke="#c4c3b9" stroke-width="4" stroke-linecap="round"/>
-              <path d="M260 406 Q278 416 291 406 M309 406 Q327 416 342 405" fill="none" stroke="#c6c5bb" stroke-width="4" stroke-linecap="round"/>
-              <path d="M252 362 Q266 350 285 365 Q299 378 300 391 Q285 382 273 381 Q258 380 252 362Z M348 362 Q334 350 315 365 Q301 378 300 391 Q315 382 327 381 Q342 380 348 362Z" fill="#fffdf3" stroke="#cfcdc2" stroke-width="3"/>
-            </g>
-
-            <!-- Front of the rope visibly passes around the neck, below the beard and above the coat collar -->
-            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="#17130c" stroke-width="18" stroke-linecap="round" opacity=".8" transform="translate(2 5)"/>
-            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="url(#rope)" stroke-width="13" stroke-linecap="round"/>
-            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="url(#ropeFibres)" stroke-width="10" stroke-linecap="round"/>
-            <!-- Compact knot at the right side of the loop -->
-            <path d="M356 418 Q372 404 381 417 Q384 428 370 434 L359 427 Q367 419 372 415" fill="none" stroke="#241b10" stroke-width="12" stroke-linecap="round"/>
-            <path d="M356 418 Q372 404 381 417 Q384 428 370 434 L359 427 Q367 419 372 415" fill="none" stroke="url(#rope)" stroke-width="8" stroke-linecap="round"/>
-            <path d="M361 431 Q374 448 386 451" fill="none" stroke="url(#rope)" stroke-width="8" stroke-linecap="round"/>
-          </g>
-
-          <!-- Snow caught on branch and foreground -->
-          <g fill="#f2f2e7" opacity=".9">
-            <circle cx="81" cy="113" r="2"/><circle cx="158" cy="178" r="2.5"/><circle cx="502" cy="271" r="2"/>
-            <circle cx="78" cy="480" r="2.5"/><circle cx="515" cy="444" r="2"/><circle cx="457" cy="582" r="3"/>
-            <circle cx="128" cy="622" r="2"/><circle cx="526" cy="635" r="2.5"/><circle cx="365" cy="109" r="2"/>
-          </g>
-          <g stroke="#f5f4e9" stroke-width="2" opacity=".62" stroke-linecap="round">
-            <path d="M95 208v12 M89 214h12 M95 208l-4 4 M95 220l4-4"/>
-            <path d="M493 365v13 M487 371h12 M493 365l-4 4 M493 378l4-4"/>
-            <path d="M160 525v11 M155 530h10 M160 525l-3 3 M160 536l3-3"/>
-          </g>
-        </svg>
-  </div>
-
-  <!-- Layer 3: Foreground scenery — Fence, Lantern, Wreath, Presents, Snowman & Glowing Tree -->
-  <div class="layer-scenery-fg" aria-hidden="true">
-    <svg class="scenery-fg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="woodPost" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#6e4326"/>
-          <stop offset="48%" stop-color="#4d2c17"/>
-          <stop offset="100%" stop-color="#29150b"/>
-        </linearGradient>
-        <linearGradient id="woodRail" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7c4e2d"/>
-          <stop offset="55%" stop-color="#4a2b17"/>
-          <stop offset="100%" stop-color="#261309"/>
-        </linearGradient>
-        <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="55%" stop-color="#d2e0fc"/>
-          <stop offset="100%" stop-color="#879ed4"/>
-        </linearGradient>
-        <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff8bf" stop-opacity="0.95"/>
-          <stop offset="30%" stop-color="#ffbe3b" stop-opacity="0.58"/>
-          <stop offset="68%" stop-color="#ff7a14" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="treeHalo" cx="50%" cy="55%" r="50%">
-          <stop offset="0%" stop-color="#ffd966" stop-opacity="0.55"/>
-          <stop offset="50%" stop-color="#ff8c24" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#ff5500" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-          <stop offset="35%" stop-color="#ffe77a" stop-opacity="0.88"/>
-          <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="redGift" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#e32232"/>
-          <stop offset="58%" stop-color="#a80f1d"/>
-          <stop offset="100%" stop-color="#640610"/>
-        </linearGradient>
-        <linearGradient id="greenGift" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1d6f49"/>
-          <stop offset="60%" stop-color="#0f472d"/>
-          <stop offset="100%" stop-color="#08291a"/>
-        </linearGradient>
-        <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff099"/>
-          <stop offset="50%" stop-color="#e8ae32"/>
-          <stop offset="100%" stop-color="#9e6b12"/>
-        </linearGradient>
-        <linearGradient id="bowRed" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ff3842"/>
-          <stop offset="55%" stop-color="#b8101c"/>
-          <stop offset="100%" stop-color="#6e060e"/>
-        </linearGradient>
-        <radialGradient id="snowmanBody" cx="38%" cy="32%" r="68%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="65%" stop-color="#dce7fa"/>
-          <stop offset="100%" stop-color="#8da2cf"/>
-        </radialGradient>
-        <linearGradient id="driftFg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#eef4ff"/>
-          <stop offset="38%" stop-color="#c3d4f7"/>
-          <stop offset="100%" stop-color="#5d73ad"/>
-        </linearGradient>
-        <linearGradient id="pineTree" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1c5a3b"/>
-          <stop offset="55%" stop-color="#0d3522"/>
-          <stop offset="100%" stop-color="#061d13"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Rolling snowdrifts along the bottom foreground -->
-      <path d="M0 792 Q190 738 380 788 T780 798 T1180 790 L1320 900 L0 900 Z" fill="url(#driftFg)" opacity="0.96"/>
-      <path d="M0 822 Q240 778 490 830 T980 828 L1220 900 L0 900 Z" fill="#9fb5e6" opacity="0.45"/>
-      <!-- Ambient color-cycling snow glow on left/center drifts (never over Santa) -->
-      <path class="snow-accent-glow" d="M0 796 Q200 742 390 792 T790 802 T1120 820 L1120 900 L0 900 Z" opacity="0.2"/>
-
-      <!-- ========== Small Distant Cozy Cottage (behind Christmas tree, clear of Santa) ========== -->
-      <g class="distant-cottage" transform="translate(972, 704) scale(0.58)">
-        <ellipse cx="62" cy="108" rx="74" ry="18" fill="url(#cabinSnowSpill)" opacity="0.58"/>
-        <rect x="20" y="48" width="84" height="58" fill="#321e14" stroke="#180d07" stroke-width="2"/>
-        <path d="M10 52 L62 14 L116 52 Z" fill="#2a160c"/>
-        <path d="M6 52 Q62 10 120 52 Q112 60 100 54 L62 24 L24 54 Q14 60 6 52 Z" fill="url(#cabinRoofSnow)"/>
-        <rect x="78" y="14" width="14" height="24" fill="#3c2f36"/>
-        <path d="M75 14 Q85 8 95 14 Z" fill="#eef4ff"/>
-        <circle cx="44" cy="76" r="22" fill="url(#winHalo)" class="window-glow"/>
-        <circle cx="78" cy="76" r="22" fill="url(#winHalo)" class="window-glow alt"/>
-        <rect x="32" y="64" width="24" height="22" rx="2" fill="url(#winLight)" class="window-glow"/>
-        <rect x="66" y="64" width="24" height="22" rx="2" fill="url(#winLight)" class="window-glow alt"/>
-        <path d="M44 64 v22 M32 75 h24 M78 64 v22 M66 75 h24" stroke="#3a1f10" stroke-width="2"/>
-      </g>
-
-      <!-- ========== Lower-Center Radiant Glowing Christmas Tree ========== -->
-      <g class="christmas-tree" transform="translate(838, 562)">
-        <!-- Warm ground glow & overall halo -->
-        <ellipse cx="102" cy="186" rx="145" ry="125" fill="url(#treeHalo)"/>
-        <ellipse cx="102" cy="272" rx="108" ry="20" fill="#ffcf6b" opacity="0.34"/>
-        <!-- Trunk -->
-        <rect x="86" y="240" width="32" height="38" rx="3" fill="#422212"/>
-
-        <!-- Layered pine tiers -->
-        <g fill="url(#pineTree)" stroke="#05170e" stroke-width="2" stroke-linejoin="round">
-          <path d="M102 18 L66 86 Q102 74 138 86 Z"/>
-          <path d="M102 52 L48 134 Q102 118 156 134 Z"/>
-          <path d="M102 92 L28 186 Q102 166 176 186 Z"/>
-          <path d="M102 136 L10 236 Q102 212 194 236 Z"/>
-          <path d="M102 178 L0 264 Q102 242 204 264 Z"/>
-        </g>
-
-        <!-- Snow dusting tips on boughs -->
-        <g fill="#f0f5ff" opacity="0.72">
-          <path d="M102 22 L78 72 Q90 66 102 68 Q114 66 126 72 Z"/>
-          <path d="M68 106 L52 130 Q68 122 80 128 Z"/>
-          <path d="M136 106 L152 130 Q136 122 124 128 Z"/>
-          <path d="M52 156 L30 184 Q54 172 72 178 Z"/>
-          <path d="M152 156 L174 184 Q150 172 132 178 Z"/>
-          <path d="M32 210 L12 234 Q38 220 56 226 Z"/>
-          <path d="M172 210 L192 234 Q166 220 148 226 Z"/>
-        </g>
-
-        <!-- Golden tinsel garland swags -->
-        <g fill="none" stroke="#ffd86e" stroke-width="3" stroke-linecap="round" opacity="0.88">
-          <path d="M74 86 Q102 104 130 86"/>
-          <path d="M58 134 Q102 158 148 132"/>
-          <path d="M40 184 Q102 216 168 180"/>
-          <path d="M22 230 Q102 260 184 228"/>
-        </g>
-
-        <!-- Color-cycling twinkling fairy lights on the tree -->
-        <g>
-          <circle cx="96" cy="58" r="4.5" fill="#ffe46b" class="tree-light"/>
-          <circle cx="114" cy="74" r="4" fill="#ff4b6e" class="tree-light"/>
-          <circle cx="84" cy="100" r="4.5" fill="#42f5e6" class="tree-light"/>
-          <circle cx="104" cy="106" r="4" fill="#ffe46b" class="tree-light"/>
-          <circle cx="128" cy="116" r="4.5" fill="#ff6ad5" class="tree-light"/>
-          <circle cx="66" cy="142" r="4.5" fill="#ff4747" class="tree-light"/>
-          <circle cx="92" cy="148" r="4" fill="#ffd94a" class="tree-light"/>
-          <circle cx="118" cy="146" r="4.5" fill="#3dff9e" class="tree-light"/>
-          <circle cx="144" cy="158" r="4" fill="#5ce1ff" class="tree-light"/>
-          <circle cx="54" cy="186" r="5" fill="#ffd94a" class="tree-light"/>
-          <circle cx="80" cy="196" r="4.5" fill="#ff5ee8" class="tree-light"/>
-          <circle cx="108" cy="192" r="5" fill="#ff4747" class="tree-light"/>
-          <circle cx="136" cy="198" r="4.5" fill="#42f5ff" class="tree-light"/>
-          <circle cx="162" cy="204" r="4.5" fill="#ffe46b" class="tree-light"/>
-          <circle cx="34" cy="232" r="5" fill="#4aff9f" class="tree-light"/>
-          <circle cx="64" cy="238" r="4.5" fill="#ff5252" class="tree-light"/>
-          <circle cx="92" cy="236" r="5" fill="#ffd84a" class="tree-light"/>
-          <circle cx="122" cy="240" r="5" fill="#d96bff" class="tree-light"/>
-          <circle cx="150" cy="234" r="4.5" fill="#42f2ff" class="tree-light"/>
-          <circle cx="176" cy="242" r="4.5" fill="#ff6b35" class="tree-light"/>
-        </g>
-
-        <!-- Glowing ornaments -->
-        <g>
-          <circle cx="94" cy="82" r="6" fill="#ff2942"/>
-          <circle cx="118" cy="126" r="6.5" fill="#ffd036"/>
-          <circle cx="76" cy="164" r="7" fill="#36b5ff"/>
-          <circle cx="132" cy="172" r="7" fill="#ff3b5c"/>
-          <circle cx="62" cy="212" r="7.5" fill="#ffd84a"/>
-          <circle cx="106" cy="216" r="7" fill="#b44dff"/>
-          <circle cx="148" cy="214" r="7" fill="#2ee89b"/>
-        </g>
-
-        <!-- Radiant star topper -->
-        <g class="tree-star-glow">
-          <circle cx="102" cy="14" r="34" fill="url(#starGlow)"/>
-          <path d="M102 -8 L108 8 L125 8 L111 18 L116 34 L102 24 L88 34 L93 18 L79 8 L96 8 Z" fill="#fff7b0" stroke="#ffb82b" stroke-width="1.5"/>
-          <circle cx="102" cy="14" r="6" fill="#ffffff"/>
-        </g>
-      </g>
-
-      <!-- ========== Cute Plump Snowman (Lower Center, left of tree) ========== -->
-      <g class="snowman" transform="translate(696, 672)">
-        <!-- Soft snow shadow -->
-        <ellipse cx="78" cy="186" rx="68" ry="16" fill="#33487d" opacity="0.5"/>
-        <!-- Stick arms -->
-        <g stroke="#422616" stroke-width="6" stroke-linecap="round" fill="none">
-          <path d="M36 96 L-6 66 M8 76 L-4 54 M12 80 L-8 84"/>
-          <path d="M120 96 L160 66 M146 76 L158 56 M142 80 L164 82"/>
-        </g>
-        <!-- Bottom snowball -->
-        <ellipse cx="78" cy="142" rx="54" ry="48" fill="url(#snowmanBody)"/>
-        <!-- Coal buttons -->
-        <circle cx="78" cy="126" r="5" fill="#1c2230"/>
-        <circle cx="78" cy="144" r="5" fill="#1c2230"/>
-        <circle cx="78" cy="162" r="5" fill="#1c2230"/>
-        <!-- Middle snowball -->
-        <ellipse cx="78" cy="96" rx="40" ry="34" fill="url(#snowmanBody)"/>
-        <!-- Red knitted scarf -->
-        <g>
-          <path d="M40 72 Q78 86 116 72 Q118 84 78 96 Q38 84 40 72 Z" fill="#c91828" stroke="#7d0b16" stroke-width="2"/>
-          <path class="scarf-tail" d="M92 84 L106 134 L86 138 L78 90 Z" fill="#c91828" stroke="#7d0b16" stroke-width="2"/>
-          <!-- Scarf stripes -->
-          <path d="M48 79 Q78 89 108 79" fill="none" stroke="#ffdede" stroke-width="2.5" opacity="0.7" stroke-dasharray="5 4"/>
-        </g>
-        <!-- Head -->
-        <circle cx="78" cy="52" r="30" fill="url(#snowmanBody)"/>
-        <!-- Rosy cheeks -->
-        <ellipse cx="58" cy="58" rx="6" ry="3.5" fill="#ff8f9b" opacity="0.65"/>
-        <ellipse cx="98" cy="58" rx="6" ry="3.5" fill="#ff8f9b" opacity="0.65"/>
-        <!-- Coal eyes -->
-        <circle cx="67" cy="45" r="4" fill="#151924"/>
-        <circle cx="89" cy="45" r="4" fill="#151924"/>
-        <circle cx="66" cy="44" r="1.3" fill="#fff"/>
-        <circle cx="88" cy="44" r="1.3" fill="#fff"/>
-        <!-- Carrot nose -->
-        <path d="M78 49 L114 57 L78 60 Z" fill="#ff731a" stroke="#b34400" stroke-width="1.2" stroke-linejoin="round"/>
-        <!-- Happy smile -->
-        <g fill="#1c2230">
-          <circle cx="62" cy="64" r="2.2"/><circle cx="69" cy="69" r="2.2"/>
-          <circle cx="78" cy="71" r="2.2"/><circle cx="87" cy="69" r="2.2"/>
-          <circle cx="94" cy="64" r="2.2"/>
-        </g>
-        <!-- Classic black top hat with red band & snow dusting -->
-        <ellipse cx="78" cy="27" rx="36" ry="8" fill="#1b1f29"/>
-        <rect x="54" y="-8" width="48" height="36" rx="4" fill="#232836" stroke="#0c0f17" stroke-width="2"/>
-        <rect x="54" y="16" width="48" height="8" fill="#c91828"/>
-        <path d="M52 -7 Q78 -14 104 -7 Q98 0 78 -2 Q58 0 52 -7 Z" fill="#f2f7ff"/>
-        <!-- Tiny holly sprig on hat -->
-        <ellipse cx="64" cy="18" rx="6" ry="3" fill="#1d8546" transform="rotate(-28 64 18)"/>
-        <circle cx="68" cy="20" r="3" fill="#ff2a3c"/>
-      </g>
-
-      <!-- ========== Lower-Left Rustic Snow-Covered Wooden Fence ========== -->
-      <g class="fence">
-        <!-- Fence rails extending from left edge to center-left post -->
-        <polygon points="-20,668 518,742 518,782 -20,718" fill="url(#woodRail)" stroke="#1d0f08" stroke-width="2.5"/>
-        <polygon points="-20,742 518,808 518,846 -20,790" fill="url(#woodRail)" stroke="#1d0f08" stroke-width="2.5"/>
-        <!-- Thick sculpted snow on upper rail -->
-        <path d="M-20 664 Q80 652 175 680 T370 706 T526 734 L518 754 Q400 730 280 714 T-20 682 Z" fill="url(#snowCap)"/>
-        <!-- Snow along lower rail -->
-        <path d="M-20 736 Q110 730 250 760 T518 800 L518 814 Q360 792 210 768 T-20 750 Z" fill="url(#snowCap)" opacity="0.82"/>
-
-        <!-- Heavy left foreground post (holds the warm lantern) -->
-        <rect x="44" y="590" width="96" height="318" rx="6" fill="url(#woodPost)" stroke="#1b0e08" stroke-width="3"/>
-        <path d="M64 620 v260 M96 635 v240 M120 618 v250" stroke="#221209" stroke-width="2" opacity="0.45"/>
-        <!-- Thick rounded snow cap on left post -->
-        <path d="M36 594 Q92 556 148 594 Q146 618 92 612 Q40 618 36 594 Z" fill="url(#snowCap)"/>
-
-        <!-- Mid-right fence post -->
-        <rect x="478" y="698" width="68" height="202" rx="6" fill="url(#woodPost)" stroke="#1b0e08" stroke-width="3"/>
-        <path d="M498 720 v160 M524 728 v150" stroke="#221209" stroke-width="2" opacity="0.45"/>
-        <path d="M470 702 Q512 672 554 702 Q548 722 512 716 Q476 722 470 702 Z" fill="url(#snowCap)"/>
-      </g>
-
-      <!-- ========== Warm Glowing Vintage Lantern (on Left Fence Post) ========== -->
-      <g class="lantern" transform="translate(38, 560)">
-        <!-- Huge warm radial halo lighting the fence & snow -->
-        <circle class="lantern-halo" cx="56" cy="86" r="142" fill="url(#lanternGlow)"/>
-        <!-- Iron top cap & handle -->
-        <path d="M36 22 Q56 -4 76 22" fill="none" stroke="#292424" stroke-width="5" stroke-linecap="round"/>
-        <path d="M18 42 L56 18 L94 42 Z" fill="#2e2420" stroke="#140f0c" stroke-width="2.5"/>
-        <path d="M24 38 L56 18 L88 38" fill="none" stroke="#eef4ff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
-        <!-- Glowing amber glass panes -->
-        <rect x="28" y="42" width="56" height="82" rx="4" fill="#ffcf54" stroke="#241b16" stroke-width="4"/>
-        <rect x="34" y="48" width="44" height="70" fill="#fff3b3" opacity="0.72"/>
-        <!-- Flickering candle flame inside -->
-        <path class="lantern-flame" d="M56 104 Q44 86 56 64 Q68 86 56 104 Z" fill="#fffde0" stroke="#ff9f1c" stroke-width="2"/>
-        <!-- Iron mullion bars & base -->
-        <path d="M46 42 v82 M66 42 v82" stroke="#241b16" stroke-width="3.5"/>
-        <rect x="22" y="122" width="68" height="14" rx="3" fill="#2b211d" stroke="#120d0b" stroke-width="2"/>
-      </g>
-
-      <!-- ========== Lush Christmas Wreath with Big Glossy Red Bow (Lower-Left) ========== -->
-      <g class="wreath" transform="translate(106, 796)">
-        <!-- Evergreen wreath ring -->
-        <circle cx="0" cy="0" r="78" fill="none" stroke="#0d2b18" stroke-width="42"/>
-        <circle cx="0" cy="0" r="78" fill="none" stroke="#1d5932" stroke-width="30" stroke-dasharray="16 6"/>
-        <circle cx="0" cy="0" r="78" fill="none" stroke="#317c47" stroke-width="14" stroke-dasharray="10 14"/>
-        <!-- Warm golden micro-lights tucked in wreath -->
-        <g class="tree-light">
-          <circle cx="-68" cy="-24" r="4" fill="#ffe67a"/>
-          <circle cx="-48" cy="-60" r="4" fill="#ffd24d"/>
-          <circle cx="52" cy="-54" r="4" fill="#ffe67a"/>
-          <circle cx="72" cy="-16" r="4" fill="#ffda66"/>
-          <circle cx="-60" cy="48" r="4" fill="#ffe67a"/>
-          <circle cx="56" cy="52" r="4" fill="#ffd24d"/>
-          <circle cx="0" cy="76" r="4" fill="#ffe67a"/>
-        </g>
-        <!-- Tiny holly berries -->
-        <g fill="#ff2436">
-          <circle cx="-44" cy="24" r="5"/><circle cx="-36" cy="30" r="4.5"/>
-          <circle cx="48" cy="22" r="5"/><circle cx="40" cy="32" r="4.5"/>
-          <circle cx="-72" cy="14" r="4.5"/><circle cx="72" cy="10" r="4.5"/>
-        </g>
-        <!-- Big sculpted glossy red satin bow at top -->
-        <g transform="translate(0, -68)">
-          <!-- Flowing ribbon tails -->
-          <path d="M-12 10 Q-34 52 -54 96 L-28 84 L-12 98 Q-4 58 0 18 Z" fill="url(#bowRed)" stroke="#57050c" stroke-width="2"/>
-          <path d="M12 10 Q34 52 54 96 L28 84 L12 98 Q4 58 0 18 Z" fill="url(#bowRed)" stroke="#57050c" stroke-width="2"/>
-          <!-- Left & right bow loops -->
-          <path d="M-6 2 Q-64 -42 -68 6 Q-64 38 -8 12 Z" fill="url(#bowRed)" stroke="#57050c" stroke-width="2.5"/>
-          <path d="M6 2 Q64 -42 68 6 Q64 38 8 12 Z" fill="url(#bowRed)" stroke="#57050c" stroke-width="2.5"/>
-          <!-- Bow center knot -->
-          <ellipse cx="0" cy="6" rx="18" ry="15" fill="#e61c2b" stroke="#57050c" stroke-width="2.5"/>
-          <ellipse cx="-5" cy="1" rx="7" ry="4" fill="#ff949d" opacity="0.55"/>
-        </g>
-      </g>
-
-      <!-- ========== Beautifully Wrapped Christmas Presents (Foreground Left) ========== -->
-      <g class="presents">
-        <!-- Large crimson & gold present -->
-        <g transform="translate(306, 774)">
-          <ellipse cx="56" cy="112" rx="68" ry="16" fill="#23325e" opacity="0.55"/>
-          <polygon points="0,24 80,0 112,26 112,110 32,126 0,98" fill="url(#redGift)" stroke="#4f040b" stroke-width="2"/>
-          <polygon points="0,24 80,0 112,26 32,50" fill="#ff3b4a" opacity="0.45"/>
-          <!-- Gold ribbons -->
-          <polygon points="48,10 64,5 96,31 96,115 80,118 80,36" fill="url(#goldRibbon)"/>
-          <polygon points="0,58 32,84 112,60 112,74 32,98 0,72" fill="url(#goldRibbon)"/>
-          <!-- Ribbon bow on top -->
-          <path d="M56 26 Q30 -12 22 14 Q36 28 56 26 Z" fill="url(#goldRibbon)" stroke="#8c5e10" stroke-width="1.5"/>
-          <path d="M56 26 Q84 -12 92 14 Q76 28 56 26 Z" fill="url(#goldRibbon)" stroke="#8c5e10" stroke-width="1.5"/>
-          <circle cx="56" cy="24" r="8" fill="#fff099"/>
-        </g>
-
-        <!-- Small ruby gift tucked beside -->
-        <g transform="translate(458, 822)">
-          <polygon points="0,12 42,0 60,16 60,64 18,74 0,58" fill="#b81426" stroke="#47040b" stroke-width="1.8"/>
-          <polygon points="22,6 32,3 50,19 50,67 40,69 40,22" fill="url(#goldRibbon)"/>
-          <circle cx="32" cy="14" r="7" fill="url(#goldRibbon)"/>
-        </g>
-
-        <!-- Emerald green & gold gift (right of small red gift) -->
-        <g transform="translate(534, 796)">
-          <ellipse cx="48" cy="96" rx="58" ry="13" fill="#23325e" opacity="0.52"/>
-          <polygon points="0,20 68,0 96,24 96,94 28,108 0,84" fill="url(#greenGift)" stroke="#051c12" stroke-width="2"/>
-          <polygon points="0,20 68,0 96,24 28,44" fill="#2ea86f" opacity="0.4"/>
-          <polygon points="38,9 52,5 80,29 80,99 66,102 66,33" fill="url(#goldRibbon)"/>
-          <path d="M48 22 Q24 -10 18 12 Q32 24 48 22 Z" fill="url(#goldRibbon)" stroke="#8c5e10" stroke-width="1.5"/>
-          <path d="M48 22 Q72 -10 78 12 Q64 24 48 22 Z" fill="url(#goldRibbon)" stroke="#8c5e10" stroke-width="1.5"/>
-          <circle cx="48" cy="20" r="7" fill="#fff099"/>
-        </g>
+  <!-- Top delicate warm fairy light garland -->
+  <div class="fairy-garland" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-20 18 Q240 86 500 26 T1020 34 T1460 16" fill="none" stroke="rgba(244,210,139,0.42)" stroke-width="1.8"/>
+      <path d="M-20 36 Q310 108 660 32 T1460 40" fill="none" stroke="rgba(244,210,139,0.22)" stroke-width="1.2"/>
+      <g class="garland-bulbs">
+        <circle class="g-bulb" cx="72" cy="42" r="4" fill="#ffe8a3"/>
+        <circle class="g-bulb" cx="156" cy="54" r="4.5" fill="#ffcf70"/>
+        <circle class="g-bulb" cx="248" cy="54" r="4" fill="#ffd9d9"/>
+        <circle class="g-bulb" cx="342" cy="46" r="4.5" fill="#ffe8a3"/>
+        <circle class="g-bulb" cx="430" cy="34" r="4" fill="#ffcf70"/>
+        <circle class="g-bulb" cx="534" cy="24" r="3.5" fill="#fff3c9"/>
+        <circle class="g-bulb" cx="638" cy="22" r="4" fill="#ffd9d9"/>
+        <circle class="g-bulb" cx="748" cy="24" r="4.5" fill="#ffe8a3"/>
+        <circle class="g-bulb" cx="856" cy="28" r="4" fill="#ffcf70"/>
+        <circle class="g-bulb" cx="962" cy="33" r="4" fill="#ffe8a3"/>
+        <circle class="g-bulb" cx="1074" cy="34" r="4.5" fill="#ffd9d9"/>
+        <circle class="g-bulb" cx="1186" cy="32" r="4" fill="#ffcf70"/>
+        <circle class="g-bulb" cx="1294" cy="26" r="4.5" fill="#ffe8a3"/>
+        <circle class="g-bulb" cx="1392" cy="20" r="4" fill="#fff3c9"/>
       </g>
     </svg>
   </div>
 
-  <!-- Layer 4: Overhanging Snow-Covered Branches & Colourful C9 Christmas Lights -->
-  <div class="top-lights" aria-hidden="true">
-    <svg class="top-lights-svg" viewBox="0 0 1600 180" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bulbAura" cx="50%" cy="55%" r="50%">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0.95"/>
-          <stop offset="40%" stop-color="currentColor" stop-opacity="0.42"/>
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
+  <!-- Main scrollable content wrapper -->
+  <main class="page-shell">
+    <!-- Hero Scene: Photorealistic Santa Claus on a Sleigh flying over the starry night sky -->
+    <header class="hero-sky" aria-label="Santa Claus riding a sleigh across a starry winter sky">
+      <div class="santa-stage">
+        <img
+          src="assets/santa-sleigh.jpg"
+          alt="Realistic Santa Claus waving from an ornate red and gold sleigh pulled by four reindeer across a starry moonlit winter sky"
+          class="santa-image"
+          decoding="async"
+        >
+        <div class="santa-fade" aria-hidden="true"></div>
+      </div>
 
-      <!-- Dark gnarled branch arching across the upper-left & top edge -->
-      <path d="M-20 42 Q180 70 390 42 Q590 12 780 34 Q900 48 1020 -6" fill="none" stroke="#180e0a" stroke-width="26" stroke-linecap="round"/>
-      <path d="M-20 42 Q180 70 390 42 Q590 12 780 34 Q900 48 1020 -6" fill="none" stroke="#3c2618" stroke-width="15" stroke-linecap="round"/>
-      <!-- Thick fluffy snow capping the upper branch -->
-      <path d="M-18 30 Q180 56 390 28 Q590 -2 780 20 Q892 34 998 -10" fill="none" stroke="#eaf2ff" stroke-width="11" stroke-linecap="round"/>
-      <!-- Branch offshoots with snow -->
-      <path d="M220 56 Q270 86 330 78 M490 26 Q550 56 610 50" fill="none" stroke="#24150d" stroke-width="8" stroke-linecap="round"/>
-      <path d="M224 49 Q270 78 326 71 M494 20 Q550 48 606 43" fill="none" stroke="#e4eeff" stroke-width="4" stroke-linecap="round"/>
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+          Season’s Greetings · 2026
+          <span class="sparkle-icon" aria-hidden="true">✦</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-script">Merry Christmas</span>
+          <span class="hero-recipient">Namwebya Catherine</span>
+        </h1>
+      </div>
+    </header>
 
-      <!-- Dark draped light wire across the top -->
-      <path d="M-10 88 Q90 108 180 78 Q290 42 400 72 Q520 104 650 62 Q760 28 890 66 Q990 94 1100 56" fill="none" stroke="#0b0f17" stroke-width="3.5"/>
+    <!-- Main Greeting Card with Portrait & Special Message -->
+    <section class="card-section" aria-label="Special Christmas message for Namwebya Catherine">
+      <article class="greeting-card">
+        <!-- Decorative gold corner flourishes -->
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
 
-      <!-- Glowing C9 faceted bulbs along left-to-right arc -->
-      <g class="c9-bulb" transform="translate(24, 92)" style="--delay:.1s;--dur:1.5s">
-        <circle class="bulb-halo" cx="0" cy="14" r="34" fill="#2f8cff" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#2f8cff"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.65"/>
-      </g>
-      <g class="c9-bulb" transform="translate(116, 98)" style="--delay:.5s;--dur:1.9s">
-        <circle class="bulb-halo" cx="0" cy="14" r="34" fill="#ffe04d" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#ffe04d"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.72"/>
-      </g>
-      <g class="c9-bulb" transform="translate(216, 66)" style="--delay:.9s;--dur:1.6s">
-        <circle class="bulb-halo" cx="0" cy="14" r="36" fill="#ff3b3b" opacity="0.48"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#ff3b3b"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.62"/>
-      </g>
-      <g class="c9-bulb" transform="translate(322, 60)" style="--delay:.3s;--dur:2.0s">
-        <circle class="bulb-halo" cx="0" cy="14" r="36" fill="#1ef27d" opacity="0.48"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#1ef27d"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.66"/>
-      </g>
-      <g class="c9-bulb" transform="translate(422, 76)" style="--delay:1.1s;--dur:1.7s">
-        <circle class="bulb-halo" cx="0" cy="14" r="34" fill="#ff8b24" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#ff8b24"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.65"/>
-      </g>
-      <g class="c9-bulb" transform="translate(528, 86)" style="--delay:.7s;--dur:1.8s">
-        <circle class="bulb-halo" cx="0" cy="14" r="36" fill="#ff3b5c" opacity="0.48"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#ff3b5c"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.65"/>
-      </g>
-      <g class="c9-bulb" transform="translate(642, 62)" style="--delay:.2s;--dur:1.6s">
-        <circle class="bulb-halo" cx="0" cy="14" r="36" fill="#1ef29d" opacity="0.48"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#1ef29d"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.66"/>
-      </g>
-      <g class="c9-bulb" transform="translate(760, 44)" style="--delay:1.2s;--dur:1.9s">
-        <circle class="bulb-halo" cx="0" cy="14" r="34" fill="#24ecff" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#24ecff"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.68"/>
-      </g>
-      <g class="c9-bulb" transform="translate(888, 66)" style="--delay:.6s;--dur:1.7s">
-        <circle class="bulb-halo" cx="0" cy="14" r="36" fill="#ffe04d" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#ffe04d"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.72"/>
-      </g>
-      <g class="c9-bulb" transform="translate(1002, 74)" style="--delay:1.4s;--dur:1.5s">
-        <circle class="bulb-halo" cx="0" cy="14" r="34" fill="#e84aff" opacity="0.46"/>
-        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="#18221e"/>
-        <path class="bulb-glass" d="M-9 6 Q-12 22 0 30 Q12 22 9 6 Z" fill="#e84aff"/>
-        <ellipse cx="-3" cy="13" rx="2.4" ry="5" fill="#fff" opacity="0.65"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- Layer 5: Main Oversized Glowing 3D Cursive Greeting (Centre-Left) -->
-  <main class="greeting-stage">
-    <div class="greeting-wrap">
-      <h1 class="hero-headline">
-        <span class="line-top">
-          <span class="l337-anchor">
-            <!-- Festive Santa hat perched on top-left of Nyago -->
-            <svg class="greeting-hat" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Left Column: Catherine's Portrait -->
+        <div class="portrait-col">
+          <div class="portrait-halo" aria-hidden="true"></div>
+          <figure class="portrait-frame" id="portrait-frame" title="Tap for golden Christmas sparkles">
+            <div class="portrait-inner">
+              <img
+                src="assets/catherine-portrait.jpg"
+                alt="Portrait of Namwebya Catherine"
+                class="portrait-img"
+              >
+            </div>
+            <!-- Small festive holly & berry accent on top-right corner of the frame -->
+            <svg class="frame-holly" viewBox="0 0 80 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ff3842"/>
-                  <stop offset="55%" stop-color="#c91220"/>
-                  <stop offset="100%" stop-color="#6d0610"/>
+                <linearGradient id="hollyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2e8a57"/>
+                  <stop offset="100%" stop-color="#0f3d24"/>
                 </linearGradient>
-                <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="70%" stop-color="#dce4f2"/>
-                  <stop offset="100%" stop-color="#9aa9c9"/>
-                </linearGradient>
+                <radialGradient id="berryGrad" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ff7d87"/>
+                  <stop offset="45%" stop-color="#cc192e"/>
+                  <stop offset="100%" stop-color="#690814"/>
+                </radialGradient>
               </defs>
-              <path d="M18 68 Q22 14 70 12 Q98 10 108 42 Q88 30 68 38 Q48 46 38 66 Z" fill="url(#hatRed)" stroke="#57050c" stroke-width="2.5"/>
-              <path d="M36 52 Q52 24 80 22" fill="none" stroke="#ff8f99" stroke-width="5" stroke-linecap="round" opacity="0.48"/>
-              <circle cx="107" cy="48" r="11" fill="url(#hatFur)" stroke="#8b9ab8" stroke-width="2"/>
-              <path d="M8 66 Q48 52 84 68 Q88 82 48 84 Q10 82 8 66 Z" fill="url(#hatFur)" stroke="#8b9ab8" stroke-width="2"/>
+              <path d="M40 32 Q22 10 6 18 Q16 32 4 44 Q24 44 40 32 Z" fill="url(#hollyGrad)" stroke="#d9ebd9" stroke-width="1"/>
+              <path d="M40 32 Q58 8 74 16 Q64 30 76 42 Q56 44 40 32 Z" fill="url(#hollyGrad)" stroke="#d9ebd9" stroke-width="1"/>
+              <circle cx="34" cy="30" r="6.5" fill="url(#berryGrad)"/>
+              <circle cx="46" cy="29" r="6.5" fill="url(#berryGrad)"/>
+              <circle cx="40" cy="38" r="6.8" fill="url(#berryGrad)"/>
+              <circle cx="32" cy="28" r="1.8" fill="#fff" opacity="0.8"/>
+              <circle cx="44" cy="27" r="1.8" fill="#fff" opacity="0.8"/>
+              <circle cx="38" cy="36" r="1.8" fill="#fff" opacity="0.85"/>
             </svg>
-            <span class="word-l337 glow-3d" data-text="Nyago">Nyago</span>
-          </span>
-          <span class="word-trojan glow-3d" data-text="Donjoze">Donjoze</span>
-        </span>
-        <span class="line-mid">
-          <span class="word-mid glow-3d" data-text="wishes u a fuckin'">wishes u a fuckin'</span>
-        </span>
-        <span class="line-bot">
-          <span class="word-merry glow-3d" data-text="merry">merry</span>
-          <span class="word-christmass glow-3d" data-text="Chritmass.">Chritmass.</span>
-        </span>
-      </h1>
+          </figure>
+          <p class="portrait-caption">Namwebya Catherine</p>
+        </div>
 
-      <!-- Sweeping golden flourish underline with holly leaves & glossy berries -->
-      <svg class="greeting-flourish" viewBox="0 0 640 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="flourishGold" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#ffaa1a" stop-opacity="0"/>
-            <stop offset="18%" stop-color="#ffd55c"/>
-            <stop offset="50%" stop-color="#fff4b0"/>
-            <stop offset="82%" stop-color="#ffd55c"/>
-            <stop offset="100%" stop-color="#ffaa1a" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="hollyLeaf" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#30b857"/>
-            <stop offset="60%" stop-color="#13692d"/>
-            <stop offset="100%" stop-color="#073616"/>
-          </linearGradient>
-          <radialGradient id="berryRed" cx="35%" cy="32%" r="65%">
-            <stop offset="0%" stop-color="#ff7a85"/>
-            <stop offset="38%" stop-color="#e31024"/>
-            <stop offset="100%" stop-color="#69040e"/>
-          </radialGradient>
-        </defs>
-        <!-- Left & right sweeping metallic gold ribbons -->
-        <path class="flourish-ribbon" d="M22 44 Q145 14 282 36 Q165 36 22 44 Z" fill="url(#flourishGold)"/>
-        <path class="flourish-ribbon" d="M618 44 Q495 14 358 36 Q475 36 618 44 Z" fill="url(#flourishGold)"/>
-        <path d="M18 44 Q165 26 286 38 M354 38 Q475 26 622 44" fill="none" stroke="#fff7c4" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Right Column: Special Message -->
+        <div class="message-col">
+          <p class="salutation">Dear Namwebya Catherine,</p>
 
-        <!-- Center holly sprig (3 spiky leaves + 3 glossy red berries) -->
-        <g transform="translate(320, 42)">
-          <!-- Left leaf -->
-          <path d="M0 0 Q-18 -20 -42 -16 Q-34 -2 -46 10 Q-26 14 -20 28 Q-8 14 0 0 Z" fill="url(#hollyLeaf)" stroke="#e9ffdb" stroke-width="1.2"/>
-          <path d="M-4 -1 L-32 -8" stroke="#62d982" stroke-width="1.2" opacity="0.65"/>
-          <!-- Right leaf -->
-          <path d="M0 0 Q18 -20 42 -16 Q34 -2 46 10 Q26 14 20 28 Q8 14 0 0 Z" fill="url(#hollyLeaf)" stroke="#e9ffdb" stroke-width="1.2"/>
-          <path d="M4 -1 L32 -8" stroke="#62d982" stroke-width="1.2" opacity="0.65"/>
-          <!-- Bottom leaf -->
-          <path d="M0 2 Q-14 18 -16 38 Q0 28 16 38 Q14 18 0 2 Z" fill="url(#hollyLeaf)" stroke="#e9ffdb" stroke-width="1.2"/>
-          <!-- 3 glossy red berries -->
-          <circle cx="-8" cy="-2" r="9.5" fill="url(#berryRed)"/>
-          <circle cx="9" cy="-1" r="9.5" fill="url(#berryRed)"/>
-          <circle cx="0" cy="10" r="10" fill="url(#berryRed)"/>
-          <circle cx="-11" cy="-5" r="2.6" fill="#fff" opacity="0.82"/>
-          <circle cx="6" cy="-4" r="2.6" fill="#fff" opacity="0.82"/>
-          <circle cx="-3" cy="7" r="2.6" fill="#fff" opacity="0.85"/>
-        </g>
-      </svg>
-    </div>
+          <p class="message-body">
+            May this joyful Christmas fill your home with warmth, wrap your heart in deep peace, and surround you with the love of everyone who matters most to you.
+          </p>
+
+          <p class="message-body">
+            Thank you for the kindness, grace, and bright spirit you bring wherever you go. May the year ahead reward you with good health, answered prayers, unforgettable memories, and endless reasons to smile.
+          </p>
+
+          <ul class="wishes-pills" aria-label="Christmas wishes">
+            <li>Peace</li>
+            <li>Joy</li>
+            <li>Love</li>
+            <li>Blessings</li>
+          </ul>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 1.5l2.6 7.4L22 11.5l-7.4 2.6L12 21.5l-2.6-7.4L2 11.5l7.4-2.6L12 1.5z"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="signature-block">
+            <span class="signature-lead">With warmest wishes &amp; festive cheer,</span>
+            <span class="signature-main">Merry Christmas &amp; Happy New Year</span>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-sparkle" id="sparkle-btn">
+              <span aria-hidden="true">✦</span>
+              Send Christmas Sparkles
+            </button>
+            <button type="button" class="btn-music" id="music-toggle" aria-pressed="true" aria-label="Toggle Jingle Bells violin music">
+              <span class="music-dot" aria-hidden="true"></span>
+              <span id="music-label">Playing Music</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>Made with warmth for Namwebya Catherine · Christmas 2026</p>
+    </footer>
   </main>
 
-  <!-- Layer 6: Constant heavy 4-layer snowfall canvas (no button) -->
+  <!-- Subtle bottom snowy pines silhouette -->
+  <div class="horizon-pines" aria-hidden="true">
+    <svg viewBox="0 0 1600 180" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#193252"/>
+          <stop offset="100%" stop-color="#050c19"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 120 Q220 72 460 116 T980 108 T1600 124 L1600 180 L0 180 Z" fill="url(#snowHill)" opacity="0.85"/>
+      <g fill="#040b18" opacity="0.92">
+        <path d="M40 156 L72 78 L104 156 Z"/>
+        <path d="M90 162 L128 66 L166 162 Z"/>
+        <path d="M168 164 L196 98 L224 164 Z"/>
+        <path d="M1340 164 L1374 88 L1408 164 Z"/>
+        <path d="M1412 162 L1452 62 L1492 162 Z"/>
+        <path d="M1486 158 L1520 82 L1554 158 Z"/>
+      </g>
+      <path d="M0 148 Q320 118 680 152 T1320 144 T1600 150 L1600 180 L0 180 Z" fill="rgba(220, 236, 255, 0.1)"/>
+    </svg>
+  </div>
+
+  <!-- Gentle snowfall + interactive sparkle bursts canvas -->
   <canvas id="snowfall" aria-hidden="true"></canvas>
 
-  <!-- Layer 7: Hidden background music (autoplays immediately with silent gesture fallback) -->
+  <!-- Background music: Jingle Bells (Violin Instrumental) -->
   <audio id="bg-music" src="assets/jingle-bells-violin.mp3" autoplay loop preload="auto" playsinline></audio>
 
   <script src="app.js"></script>
